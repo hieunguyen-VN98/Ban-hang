@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page Bán Hàng</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --secondary: #fff7ed;
+      --card: #ffffff;
+      --line: #fed7aa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    html { scroll-behavior: smooth; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      background: linear-gradient(180deg, #fff7ed 0%, #fffaf5 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #e5e7eb;
+      color: var(--text);
+    }
+
+    .mini-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #f3f4f6;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 12px 0;
+    }
+
+    .list {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature h3, .testimonial h3, .faq h3 {
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .feature p, .testimonial p, .faq p {
+      color: var(--muted);
+    }
+
+    .highlight {
+      background: var(--secondary);
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 18px;
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .contact-box {
+      text-align: center;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid #f3f4f6;
+      background: white;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .menu { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Tên Shop / Thương Hiệu</a>
+      <div class="menu">
+        <a href="#features">Lợi ích</a>
+        <a href="#pricing">Giá bán</a>
+        <a href="#reviews">Đánh giá</a>
+        <a href="#faq">Hỏi đáp</a>
+        <a href="#contact">Đặt hàng</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Mẫu website bán hàng</div>
+        <h1>Bán sản phẩm của bạn <br />một cách <span style="color:#ea580c;">chuyên nghiệp</span></h1>
+        <p>
+          Đây là mẫu landing page bán hàng đơn giản, hiện đại và dễ sửa. Bạn chỉ cần thay
+          tên sản phẩm, hình ảnh, giá bán, ưu đãi và thông tin liên hệ là có thể dùng ngay.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#pricing">Xem ưu đãi</a>
+          <a class="btn btn-secondary" href="#contact">Đặt hàng ngay</a>
+        </div>
+        <div class="mini-note">Phù hợp để bán mỹ phẩm, thực phẩm, đồ gia dụng, khóa học, sản phẩm số hoặc dịch vụ.</div>
+      </div>
+
+      <div class="card">
+        <h2>Sản phẩm nổi bật</h2>
+        <p style="color: var(--muted); margin-top: 8px;">Tên sản phẩm của bạn</p>
+        <div class="price">499.000đ</div>
+        <ul class="list">
+          <li>Ưu điểm nổi bật số 1</li>
+          <li>Ưu điểm nổi bật số 2</li>
+          <li>Ưu điểm nổi bật số 3</li>
+          <li>Miễn phí tư vấn / hỗ trợ</li>
+        </ul>
+        <div class="highlight">Ưu đãi hôm nay: giảm 20% cho 50 đơn đầu tiên</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Vì sao khách hàng nên chọn bạn?</h2>
+        <p>Hãy thay phần này bằng những lý do thực tế khiến sản phẩm của bạn đáng mua.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card feature">
+          <h3>Chất lượng rõ ràng</h3>
+          <p>Mô tả ngắn về chất lượng, nguồn gốc hoặc cam kết của sản phẩm.</p>
+        </div>
+        <div class="card feature">
+          <h3>Giá hợp lý</h3>
+          <p>Nêu điểm mạnh về giá, combo, quà tặng hoặc chính sách ưu đãi.</p>
+        </div>
+        <div class="card feature">
+          <h3>Hỗ trợ nhanh</h3>
+          <p>Cho khách hàng thấy bạn phản hồi nhanh và hỗ trợ trước, trong, sau mua hàng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Bảng giá / Ưu đãi</h2>
+        <p>Bạn có thể thay bằng 1 gói duy nhất hoặc nhiều gói để khách dễ chọn.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card feature">
+          <h3>Gói cơ bản</h3>
+          <div class="price">299.000đ</div>
+          <p>Phù hợp cho khách muốn dùng thử sản phẩm.</p>
+        </div>
+        <div class="card feature">
+          <h3>Gói bán chạy</h3>
+          <div class="price">499.000đ</div>
+          <p>Tiết kiệm hơn, phù hợp làm ưu đãi chính để chốt đơn.</p>
+        </div>
+        <div class="card feature">
+          <h3>Gói combo</h3>
+          <div class="price">899.000đ</div>
+          <p>Tặng thêm quà hoặc freeship để tăng tỷ lệ mua hàng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <h2>Khách hàng nói gì?</h2>
+        <p>Bạn nên thay phần này bằng đánh giá thật, ảnh chụp phản hồi hoặc nội dung testimonial.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card testimonial">
+          <h3>Khách hàng 1</h3>
+          <p>"Sản phẩm rất tốt, đóng gói cẩn thận và hỗ trợ nhanh."</p>
+        </div>
+        <div class="card testimonial">
+          <h3>Khách hàng 2</h3>
+          <p>"Mình mua lần 2 rồi, chất lượng ổn định và đáng tiền."</p>
+        </div>
+        <div class="card testimonial">
+          <h3>Khách hàng 3</h3>
+          <p>"Tư vấn nhiệt tình, giao hàng nhanh, sẽ giới thiệu cho bạn bè."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Câu hỏi thường gặp</h2>
+        <p>Phần này giúp xử lý do dự của khách trước khi mua.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card faq">
+          <h3>Sản phẩm có giao toàn quốc không?</h3>
+          <p>Có. Bạn có thể thay bằng phạm vi giao hàng thực tế của mình.</p>
+        </div>
+        <div class="card faq">
+          <h3>Có được kiểm tra hàng không?</h3>
+          <p>Hãy thay bằng chính sách bán hàng của bạn.</p>
+        </div>
+        <div class="card faq">
+          <h3>Mất bao lâu để nhận hàng?</h3>
+          <p>Ví dụ: nội thành 1-2 ngày, tỉnh 3-5 ngày.</p>
+        </div>
+        <div class="card faq">
+          <h3>Làm sao để đặt hàng?</h3>
+          <p>Khách có thể nhắn Zalo, gọi điện hoặc điền form đặt hàng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Đặt hàng ngay</h2>
+        <p>Thay phần này bằng thông tin thật để khách liên hệ trực tiếp.</p>
+      </div>
+      <div class="card contact-box">
+        <p><strong>Hotline:</strong> 0123 456 789</p>
+        <p><strong>Zalo:</strong> @tenzalo</p>
+        <p><strong>Facebook:</strong> fb.com/tenpage</p>
+        <p><strong>Địa chỉ:</strong> Thêm địa chỉ cửa hàng hoặc khu vực bán</p>
+        <div class="buttons" style="justify-content:center; margin-top: 18px;">
+          <a class="btn btn-primary" href="tel:0123456789">Gọi ngay</a>
+          <a class="btn btn-secondary" href="https://zalo.me">Nhắn Zalo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Landing Page Bán Hàng. Bạn có thể thay bằng tên thương hiệu của mình.</div>
+  </footer>
+</body>
+</html>
